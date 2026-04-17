@@ -12,7 +12,7 @@
 </head>
 <body>
 <div class="container">
-    <form th:action="@{/tasks/save}" th:object="${taskItem}" method="post"> [cite: 31, 34]
+    <form th:action="@{/tasks/save}" th:object="${taskItem}" method="post">
         <div>
             <label>ID:</label>
             <input type="text" th:field="*{id}"/>
@@ -21,13 +21,13 @@
         <div>
             <label>Title:</label>
             <input type="text" th:field="*{title}"/>
-            <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color: red;"></p> [cite: 32, 38]
+            <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color: red;"></p>
         </div>
 
         <div>
             <label>Deadline:</label>
             <input type="date" th:field="*{deadline}"/>
-            <p th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}" style="color: red;"></p> [cite: 32, 38]
+            <p th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}" style="color: red;"></p>
         </div>
 
         <div>
@@ -37,7 +37,7 @@
                 <option value="MEDIUM">MEDIUM</option>
                 <option value="LOW">LOW</option>
             </select>
-            <p th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}" style="color: red;"></p> [cite: 32, 38]
+            <p th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}" style="color: red;"></p>
         </div>
 
         <button type="submit">Lưu công việc</button>

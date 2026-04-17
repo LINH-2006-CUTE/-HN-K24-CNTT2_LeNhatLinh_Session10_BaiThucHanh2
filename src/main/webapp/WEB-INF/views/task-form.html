@@ -12,25 +12,35 @@
 </head>
 <body>
 <div class="container">
-    <form  th:action="@{/tasks/}" th:object="${task}" method="post">
+    <form th:action="@{/tasks/save}" th:object="${taskItem}" method="post"> [cite: 31, 34]
         <div>
-            <label th:field="@{id}"  ></label>
-            <input type="text" th: placeholder="Nhap id nguoi dung" name="id" th:field="*{id}" required >
-            <small  th:errors="id người udngf khong được để trống"/>
+            <label>ID:</label>
+            <input type="text" th:field="*{id}"/>
         </div>
 
         <div>
-            <label th:field="@{title}"  ></label>
-            <input type="text" th: placeholder="Nhập title" name="id" th:field="*{title}" required >
-            <small th:errors="Title không được để trống "></small>
+            <label>Title:</label>
+            <input type="text" th:field="*{title}"/>
+            <p th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color: red;"></p> [cite: 32, 38]
         </div>
 
         <div>
-            <label th:field="@{description}"  ></label>
-            <input type="text" placeholder="Nhập mô tả" name="description" th:field="*{description}" required >
-            <small th:errors="Description khong được để trống"></small>
+            <label>Deadline:</label>
+            <input type="date" th:field="*{deadline}"/>
+            <p th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}" style="color: red;"></p> [cite: 32, 38]
         </div>
 
+        <div>
+            <label>Priority:</label>
+            <select th:field="*{priority}">
+                <option value="HIGH">HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+            </select>
+            <p th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}" style="color: red;"></p> [cite: 32, 38]
+        </div>
+
+        <button type="submit">Lưu công việc</button>
     </form>
 </div>
 <!-- Optional JavaScript -->
